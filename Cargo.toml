@@ -1,0 +1,28 @@
+[package]
+name = "steam-firewall-toggle"
+version = "1.0.0"
+edition = "2021"
+authors = ["OscarGarciaT"]
+description = "Windows utility to toggle firewall block rules for Steam"
+license = "MIT"
+
+[dependencies]
+eframe = "0.30"
+winreg = "0.55"
+rfd = "0.15"
+[dependencies.windows]
+version = "0.58"
+features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_NetworkManagement_WindowsFirewall",
+    "Win32_System_Variant",
+]
+
+[build-dependencies]
+embed-manifest = "1.5"
+
+[profile.release]
+lto = true
+strip = true
+opt-level = "s"
